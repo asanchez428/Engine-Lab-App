@@ -941,8 +941,8 @@ classdef EngineLabApp < handle
             zb = l - a - 40;
             for c = 1:8
                 p = ceil(c/2);
-                if mod(c,2) == 1, b = pi/4;  yc = ypair(p) - off;      % odd cylinders: left bank
-                else,             b = -pi/4; yc = ypair(p) + off; end  % even cylinders: right bank
+                if mod(c,2) == 1, b = -pi/4;  yc = ypair(p) + off;      % even cylinders: left bank
+                else,             b = pi/4; yc = ypair(p) - off; end  % odd cylinders: right bank
                 u = [-sin(b) cos(b)];  pvv = [cos(b) sin(b)];
                 HV.u{c} = u;  HV.pv{c} = pvv;  HV.b(c) = b;  HV.yc(c) = yc;  HV.k(c) = find(order == c) - 1;
                 [X,Y,Z] = tubeMesh([zb yH],[Rr Rr],u,pvv,0,yc,n);
